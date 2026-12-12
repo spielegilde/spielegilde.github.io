@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spielegilde Erftstadt – Brettspiele, Karten und Strategie</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#062921;color:#fff8e6;font:17px/1.65 system-ui,sans-serif;--gold:#edc77c;--line:#dfc58b42}a{color:inherit;text-decoration:none}header,section,footer{padding-inline:max(6vw,(100vw - 1200px)/2)}header,nav,.brand,footer,.actions{display:flex;align-items:center;justify-content:space-between;gap:2em}header{background:#05251f;border-bottom:1px solid var(--line);height:89px;font-size:15px}.brand{gap:12px;font:22px Georgia}.brand small{display:block;color:var(--gold);font:11px system-ui;letter-spacing:4px;margin-top:4px;text-transform:uppercase}nav a:hover,summary:hover,.actions a:hover{color:var(--gold)}.btn{display:inline-flex;align-items:center;gap:22px;border:1px solid var(--gold);color:var(--gold);padding:10px 22px;border-radius:6px;font-weight:600}.btn:hover,.actions .btn{background:var(--gold);color:#082c24}.actions .btn:hover{background:#ffe0a2;color:#082c24}
+section{padding-block:76px;border-bottom:1px solid var(--line)}.hero{display:grid;grid-template-columns:48% 52%;align-items:center;padding-block:38px;background:radial-gradient(ellipse at 74% 48%,#155346,transparent 58%),linear-gradient(115deg,#05221c,#08382e)}.art{width:100%;display:block}h1,h2,h3{font:normal 48px/1.06 Georgia;margin:18px 0}h1{font-size:clamp(64px,7.4vw,108px);letter-spacing:-.045em;line-height:.98}em,b{color:var(--gold)}b{display:flex;align-items:center;gap:14px;font:600 12px system-ui;letter-spacing:2.6px;text-transform:uppercase}b:before{content:'';width:38px;height:1px;background:currentColor}p{color:#c6d8cf;max-width:57ch}.hero p{font-size:clamp(17px,1.4vw,21px);max-width:39ch;margin:26px 0 34px}.actions{justify-content:start;font-size:16px}.actions .btn{padding:14px 23px}.actions span{color:var(--gold);margin-left:7px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:34px}article{border:1px solid var(--line);border-radius:12px;padding:32px;background:linear-gradient(145deg,#103e33,#092e27)}article svg,.brand svg{width:46px;height:46px;fill:none;stroke:var(--gold);stroke-width:1.6;stroke-linejoin:round}h3{font-size:30px}article p{margin-bottom:0}#termine{background:#103b31}details{border-bottom:1px solid var(--line);padding:20px 0}summary{cursor:pointer;font-size:19px}footer{padding-block:32px;font-size:14px;color:var(--gold)}
+@media(max-width:850px){nav{gap:16px}.actions{gap:15px;font-size:14px}.actions .btn{padding:12px}.grid{gap:10px}article{padding:18px}h3{font-size:24px}}
+@media(max-width:740px){header{height:auto;flex-wrap:wrap;gap:20px;padding-block:18px}nav{width:100%;justify-content:space-between;font-size:14px;gap:4px}nav .btn{padding:5px 10px}.hero,.grid{grid-template-columns:1fr}.hero{padding-block:50px 16px}.art{max-width:460px;margin:20px auto 0}h1{font-size:15vw}h2{font-size:36px}section{padding-block:48px}.actions,footer{flex-wrap:wrap}.actions .btn{gap:8px}article{padding:26px}}
+</style>
+<header id="start"><a class="brand" href="#start"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 2 44 14V35L24 46 4 35V14Z M4 14 24 10 44 14 34 32 24 46 14 32 4 14 M14 32 24 10 34 32Z M24 2V10M4 35 14 32M34 32 44 35"/></svg><div>Spielegilde<small>Erftstadt</small></div></a>
+<nav><a href="#gilde">Die Gilde</a><a href="#termine">Termine</a><a href="#spiele">Spiele</a><a class="btn" href="#mitmachen">Mitmachen</a></nav></header>
+<main>
+<section class="hero"><div><b>Willkommen bei der</b><h1>Spielegilde<br><em>Erftstadt</em></h1>
+<p>Ein Tisch. Unzählige Welten. Eine Gilde.<br>Entdecke Brettspiele, Kartenspiele und neue Mitspieler in Erftstadt.</p>
+<div class="actions"><a class="btn" href="#mitmachen">Mitmachen <strong>→</strong></a><a href="#termine">Spieleabende <span>↓</span></a></div></div>
+<svg class="art" viewBox="0 0 600 580" aria-hidden="true">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#062820"/><stop offset=".65" stop-color="#59937b"/><stop offset="1" stop-color="#0c382d"/></linearGradient>
+<linearGradient id="sun" x2=".4" y2="1"><stop stop-color="#fff0b8"/><stop offset="1" stop-color="#d69744"/></linearGradient>
+<clipPath id="disc"><circle cx="300" cy="285" r="238"/></clipPath>
+<path id="pine" d="M0 0-8 26-4 24-14 43-8 40-19 62-11 59-24 83-14 78-28 100H28L14 78 24 83 11 59 19 62 8 40 14 43 4 24 8 26Z"/>
+<g id="tower"><path fill="#092f27" d="M-19 0H19V-68H24L0-127-24-68H-19Z"/><path fill="#295547" d="M0-125-24-68H-16ZM-18-65H-8V0H-18Z"/><path stroke="#f0c77a" stroke-width="4" d="M-7-51v10M6-51v10M0-27v10"/></g>
+<path id="star" d="M0-12 2-2 9 0 2 2 0 12-2 2-9 0-2-2Z" fill="#ffda88"/>
+</defs>
+<g fill="none" stroke="#dcba73"><circle cx="300" cy="285" r="250"/><circle cx="300" cy="285" r="255" opacity=".5"/><circle cx="300" cy="285" r="239"/></g>
+<g clip-path="url(#disc)">
+<path fill="url(#sky)" d="M0 0H600V580H0Z"/>
+<circle cx="300" cy="227" r="126" fill="url(#sun)"/>
+<g id="stars"></g>
+<path fill="#749781" d="M0 310 140 178 215 250 260 219 345 271 454 160 600 320V500H0"/>
+<path fill="#dfce95" d="M140 178 108 227 131 212 144 223 139 202 175 212ZM454 160 391 224 438 198 422 224 457 190 482 201Z"/>
+<path fill="#326451" d="M0 280 141 240 209 286 315 230 389 270 506 215 600 287V530H0Z"/>
+<use href="#tower" transform="translate(261 279) scale(.93)"/><use href="#tower" transform="translate(344 275) scale(1.05)"/>
+<use href="#tower" transform="translate(302 267) scale(1.34)"/>
+<path stroke="#082a23" stroke-width="2" fill="#bd7931" d="M302 102V69Q321 78 341 72L331 80 341 85Q317 91 302 84"/>
+<path fill="#082a23" d="M170 333 236 272V237H363V270L443 343 344 394 214 370Z"/>
+<use href="#tower" transform="translate(235 290) scale(.68)"/><use href="#tower" transform="translate(368 290) scale(.65)"/>
+<path fill="#efc177" d="M290 284V265Q302 241 314 265V284Z"/>
+<path fill="#487966" d="M0 330Q222 309 290 284H314L600 330V565H0Z"/>
+<path fill="#e1be7a" d="M290 284Q392 294 278 311T333 346L320 390Q130 321 265 306T290 284"/>
+<g id="forest"></g></g>
+<use href="#star" transform="translate(300 30) scale(1.8)"/><use href="#star" transform="translate(48 285) scale(1.6)"/><use href="#star" transform="translate(552 285) scale(1.6)"/>
+<g stroke="url(#sun)" stroke-width="4" stroke-linejoin="round" fill="#093a30">
+<path d="M300 325 407 387 407 498 300 560 193 498 193 387Z"/>
+<path fill="#176052" d="M193 387 300 362 250 461Z M300 560 350 461 407 498Z"/>
+<path fill="#05251f" d="M300 362 350 461H250Z M193 498 250 461 300 560Z M350 461 407 387 407 498Z"/>
+<path fill="none" d="M300 325V362L407 387M250 461 350 461"/></g>
+<text x="300" y="444" text-anchor="middle" fill="#ffdb8d" font-family="Georgia" font-size="36">20</text></svg>
+</section>
+<section id="gilde"><b>Die Gilde</b><h2>Was wir spielen</h2>
+<div class="grid">
+<article><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="4" width="40" height="40" rx="8"/><path stroke-width="5" stroke-linecap="round" d="M14 14h.1M34 34h.1M14 34h.1M34 14h.1M24 24h.1"/></svg><h3>Brettspiele</h3><p>Heute gemeinsam eine Insel retten, morgen um die längste Handelsroute ringen. Am Brett ist Platz für beides.</p></article>
+<article><svg viewBox="0 0 48 48" aria-hidden="true"><g transform="rotate(12 25 24)"><rect x="14" y="5" width="26" height="37" rx="3"/><path d="M27 14 33 23 27 32 21 23Z"/></g><path d="M15 7 3 10 10 45 26 42"/></svg><h3>Kartenspiele</h3><p>Eine kurze Runde zwischendurch oder ein Duell mit dem eigenen Deck bei Magic: The Gathering.</p></article>
+<article><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M9 5H16V12H21V5H27V12H32V5H39V18L33 23 36 37H39V43H9V37H12L15 23 9 18ZM15 23H33M12 37H36"/></svg><h3>Strategiespiele</h3><p>Du planst gern mehrere Züge voraus? Hier kannst du an deiner Taktik feilen und andere mit einem guten Zug überraschen.</p></article></div></section>
+<section id="termine"><b>Termine</b><h2>Unsere ersten Spieleabende</h2><p>Die Spielegilde Erftstadt entsteht gerade. Sobald Ort und Uhrzeit für das erste Treffen feststehen, findest du sie hier.</p></section>
+<section id="mitmachen"><b>Mitmachen</b><h2>Dein Platz am Tisch</h2><p>Ob du zum ersten Mal spielst oder schon ganze Regale mit Spielen füllst, du bist willkommen.</p>
+<details><summary>Wie kann ich dabei sein?</summary><p>Wir richten gerade unsere Kontaktmöglichkeiten ein. Bis dahin findest du Neuigkeiten zum ersten Treffen unter <a href="#termine"><u>Termine</u></a>.</p></details>
+<details id="spiele"><summary>Welche Spiele gehören zur Sammlung?</summary><p>Unser Spieleverzeichnis ist im Aufbau. Für jeden Titel wollen wir die Spielerzahl und die Spieldauer angeben.</p></details>
+</section></main>
+<footer>© 2026 Spielegilde Erftstadt<a href="#start">Nach oben ↑</a></footer>
+<script>
+const add=(id,shape,x,y,s,color)=>{
+ const el=document.createElementNS('http://www.w3.org/2000/svg','use')
+ el.setAttribute('href','#'+shape)
+ el.setAttribute('transform','translate('+x+' '+y+') scale('+s+')')
+ el.setAttribute('fill',color)
+ document.getElementById(id).append(el)
+}
+for(let i=0;i<78;i++)add('stars','star',65+i*137%470,52+i*i*31%215,i%8?.15:.72,'gold')
+;['#1b5042','#103d32','#05271f'].forEach((color,j)=>{
+ for(let i=0;i<62;i++){
+ const x=i*10,d=Math.abs(300-x),s=.22+j*.28+(i*73%17)/30
+ add('forest','pine',x,392+j*65-d*.51-s*100,s,color)
+ }
+})
+function reveal(){if(location.hash==='#spiele')document.querySelector('#spiele').open=true}
+addEventListener('hashchange',reveal)
+document.querySelector('a[href="#spiele"]').addEventListener('click',()=>document.querySelector('#spiele').open=true)
+reveal()
+</script></html>
