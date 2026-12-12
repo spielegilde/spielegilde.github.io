@@ -22,7 +22,7 @@ input[type=checkbox]{accent-color:var(--gold);width:18px;height:18px;margin:4px 
 form button{font:600 16px system-ui;cursor:pointer;justify-content:center;background:var(--gold);color:#062921;padding:15px}form button:hover{background:#ffdf9e}
 :focus-visible{outline:3px solid #ffe4a6;outline-offset:3px}
 @media(max-width:850px){#mitmachen{grid-template-columns:minmax(0,1fr);gap:30px}}
-</style>
+#draft{scroll-margin:20px;border-top:1px solid var(--line);padding-top:20px}#draft textarea{margin-bottom:10px}#copyEmail{border:none;background:none;color:var(--gold);text-align:left;padding:0;font-size:15px}#signup button{white-space:normal}</style>
 <header id="start"><a class="brand" href="#start"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 2 44 14V35L24 46 4 35V14Z M4 14 24 10 44 14 34 32 24 46 14 32 4 14 M14 32 24 10 34 32Z M24 2V10M4 35 14 32M34 32 44 35"/></svg><div>Spielegilde<small>Erftstadt</small></div></a>
 <nav><a href="#gilde">Die Gilde</a><a href="#termine">Termine</a><a href="#spiele">Spiele</a><a class="btn" href="#mitmachen">Mitmachen</a></nav></header>
 <main>
@@ -74,11 +74,9 @@ form button{font:600 16px system-ui;cursor:pointer;justify-content:center;backgr
 <p>Du brauchst keine Vorkenntnisse. Wir erklären uns gegenseitig die Regeln, entdecken neue Spiele und lachen auch mal über den eigenen Spielzug. Hauptsache, wir spielen fair und gehen respektvoll miteinander um.</p>
 <p>Hast du Lust auf eine Runde? Melde dich unverbindlich an. Wir melden uns bei dir, sobald der erste Spieleabend feststeht.</p>
 <details id="spiele"><summary>Welche Spiele gehören zur Sammlung?</summary><p>Unser Spieleverzeichnis ist im Aufbau. Für jeden Titel wollen wir die Spielerzahl und die Spieldauer angeben.</p></details></div>
-<form action="https://formsubmit.co/christianreinsch16@gmail.com" method="post">
+<form id="signup" onsubmit="return false">
 <h3>Unverbindlich anmelden</h3>
 <small>* Pflichtfeld</small>
-<input type="hidden" name="_subject" value="Spielegilde Erftstadt – neue Anmeldung">
-<input type="text" name="_honey" hidden tabindex="-1" autocomplete="off">
 <label>Vorname *<input name="Vorname" autocomplete="given-name" required pattern=".*[^ ].*" maxlength="80"></label>
 <label>E-Mail-Adresse *<input type="email" name="email" autocomplete="email" required maxlength="254"></label>
 <label>Telefonnummer (freiwillig)<input type="tel" name="Telefon" autocomplete="tel" maxlength="35"></label>
@@ -88,11 +86,55 @@ form button{font:600 16px system-ui;cursor:pointer;justify-content:center;backgr
 <label><input type="checkbox" name="Strategiespiele" value="Ja"> Strategiespiele</label>
 <label><input type="checkbox" name="Magic" value="Ja"> Magic: The Gathering</label>
 <label><input type="checkbox" name="Offen" value="Ja"> Ich bin für alles offen</label></fieldset>
-<label>Nachricht (freiwillig)<textarea name="Nachricht" rows="3" maxlength="1500"></textarea></label>
-<div class="privacy"><strong>Datenschutz</strong><br>Beim Absenden übermittelt FormSubmit deine Angaben per E-Mail an die Spielegilde Erftstadt. Wir nutzen sie, um deine Anmeldung zu bearbeiten und dich zum Spieleabend zu kontaktieren. FormSubmit kann eine Sicherheitsprüfung anzeigen.</div>
-<label class="consent"><input type="checkbox" name="Datenschutzhinweise" value="Gelesen" required> Ich habe die Datenschutzhinweise gelesen. *</label>
-<button class="btn" type="submit">Jetzt anmelden →</button>
-<small>Falls der Versand nicht klappt, kannst du uns <a href="mailto:christianreinsch16@gmail.com?subject=Spielegilde%20Anmeldung"><u>direkt schreiben</u></a>.</small>
+<label>Nachricht (freiwillig)<textarea name="Nachricht" rows="3" maxlength="500"></textarea></label>
+<div class="privacy"><strong>Datenschutz</strong><br>Dein Browser erstellt den Entwurf auf deinem Gerät. Erst wenn du die E-Mail selbst abschickst, erhalten wir deine Angaben. Wir verwenden sie für deine Anmeldung und die Kontaktaufnahme zum Spieleabend.</div>
+<label class="consent"><input type="checkbox" required> Ich habe die Datenschutzhinweise gelesen. *</label>
+<button class="btn" type="submit" disabled>E-Mail vorbereiten →</button>
+<noscript>Bitte aktiviere JavaScript oder schreibe direkt an die unten genannte Adresse.</noscript>
+<div id="draft" hidden>
+<h3 tabindex="-1">Dein Entwurf</h3>
+<p>Öffne den Entwurf und klicke in deiner Mail-App auf „Senden“. Die Anmeldung wurde noch nicht verschickt.</p>
+<a class="btn" id="openMail">Mail-App öffnen ↗</a>
+<p>Du nutzt Webmail? Kopiere den Text in eine neue E-Mail an die unten angegebene Adresse.</p>
+<textarea readonly rows="8" aria-label="Anmeldung zum Kopieren"></textarea>
+<button type="button" class="btn" id="copyText">Text kopieren</button>
+</div>
+<small style="overflow-wrap:anywhere">Empfänger · <a id="recipient" href="mailto:christianreinsch16@gmail.com"><u>christianreinsch16@gmail.com</u></a></small>
+<button type="button" id="copyEmail">Adresse kopieren</button>
+<small role="status"></small>
+<script>
+const form=document.querySelector('#signup'),draft=form.querySelector('#draft'),preview=draft.querySelector('textarea'),link=draft.querySelector('a'),address=form.querySelector('#recipient').textContent,statusLine=form.querySelector('[role=status]')
+form.addEventListener('input',()=>{
+ draft.hidden=true
+ preview.value=''
+ link.removeAttribute('href')
+ statusLine.textContent=''
+})
+form.addEventListener('submit',event=>{
+ event.preventDefault()
+ const data=new FormData(form)
+ const games=Array.from(form.querySelectorAll('fieldset input:checked'),el=>el.parentElement.textContent.trim())
+ preview.value=['Hallo Spielegilde Erftstadt,','','ich möchte bei einem Spieleabend mitmachen. Bitte gebt mir Bescheid, sobald ein Termin feststeht.','', 'Vorname: '+data.get('Vorname').trim(),'E-Mail: '+data.get('email'),data.get('Telefon')?'Telefon: '+data.get('Telefon'):null,games.length?'Interessen: '+games.join(', '):null,data.get('Nachricht')?'\n'+data.get('Nachricht'):null].filter(line=>line!==null).join('\n')
+ link.href='mailto:'+address+'?subject=Anmeldung%20zum%20Spieleabend&body='+encodeURIComponent(preview.value.replaceAll('\n','\r\n'))
+ draft.hidden=false
+ draft.querySelector('h3').focus()
+ draft.scrollIntoView({block:'start'})
+})
+for(const id of ['copyEmail','copyText']){
+ form.querySelector('#'+id).onclick=async()=>{
+ const email=id==='copyEmail'
+ try{
+ await navigator.clipboard.writeText(email?address:preview.value)
+ statusLine.textContent=email?'Adresse kopiert.':'Text kopiert.'
+ }catch{
+ if(email){const selection=window.getSelection();selection.selectAllChildren(form.querySelector('#recipient'))}
+ else preview.select()
+ statusLine.textContent='Bitte die Markierung manuell kopieren.'
+ }
+ }
+}
+form.querySelector('[type=submit]').disabled=false
+</script>
 </form></section>
 </main>
 <footer>© 2026 Spielegilde Erftstadt<a href="#start">Nach oben ↑</a></footer>
